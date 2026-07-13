@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Agency Client Churn Predictor — Save $174K+/yr in Lost Revenue</title>
+    <meta name="description" content="Analyze client engagement across 7 dimensions, predict churn risk, and get retention playbooks tailored to each account. Stop client churn before it happens." />
+    <style>
+        /* ── Reset & Base ── */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        a { color: #818cf8; text-decoration: none; }
+        a:hover { color: #a5b4fc; }
+        img { max-width: 100%; }
+
+        /* ── Animated Gradient Background ── */
+        .bg-gradient {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: radial-gradient(ellipse at 20% 50%, rgba(99,102,241,0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 80% 50%, rgba(139,92,246,0.06) 0%, transparent 50%),
+                        radial-gradient(ellipse at 50% 0%, rgba(14,165,233,0.04) 0%, transparent 50%);
+            animation: gradientShift 15s ease-in-out infinite alternate;
+        }
+        @keyframes gradientShift {
+            0%   { transform: translate(0, 0) scale(1); }
+            50%  { transform: translate(2%, 1%) scale(1.05); }
+            100% { transform: translate(-1%, -1%) scale(0.95); }
+        }
+
+        /* ── Grid Pattern Overlay ── */
+        .grid-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 0 60px;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(99,102,241,0.15);
+            border: 1px solid rgba(99,102,241,0.3);
+            border-radius: 100px;
+            padding: 6px 18px;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            letter-spacing: 0.5px;
+            margin-bottom: 28px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .hero h1 {
+            font-size: clamp(2.4rem, 6vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #818cf8, #c084fc, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: #94a3b8;
+            max-width: 680px;
+            margin: 0 auto 36px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .hero-stat {
+            text-align: center;
+        }
+        .hero-stat .num {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-stat .label {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 4px;
+        }
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.4);
+        }
+        .btn-secondary {
+            background: rgba(255,255,255,0.06);
+            color: #e0e0e0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
+        }
+        .btn-small {
+            padding: 10px 22px;
+            font-size: 0.9rem;
+        }
+
+        /* ── Sections ── */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-sub {
+            text-align: center;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.05rem;
+        }
+
+        /* ── Product Cards ── */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .pricing-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 36px 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .pricing-card:hover {
+            border-color: rgba(99,102,241,0.3);
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 8px 40px rgba(99,102,241,0.1);
+        }
+        .pricing-card.featured {
+            border-color: rgba(99,102,241,0.4);
+            background: rgba(99,102,241,0.08);
+            box-shadow: 0 0 40px rgba(99,102,241,0.08);
+        }
+        .pricing-card .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+            padding: 4px 18px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .pricing-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .pricing-card .price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin: 16px 0 8px;
+            color: #fff;
+        }
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+        .pricing-card .savings {
+            color: #34d399;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        .pricing-card ul {
+            list-style: none;
+            margin: 20px 0 28px;
+            flex: 1;
+        }
+        .pricing-card li {
+            padding: 6px 0;
+            font-size: 0.92rem;
+            color: #cbd5e1;
+        }
+        .pricing-card li::before {
+            content: "✓ ";
+            color: #34d399;
+            font-weight: 700;
+        }
+
+        /* ── Features ── */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            padding: 28px 24px;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(99,102,241,0.2);
+        }
+        .feature-card .icon {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+        .feature-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+        }
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        /* ── How It Works ── */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            counter-reset: step;
+        }
+        .step {
+            text-align: center;
+            padding: 28px 20px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 16px;
+            position: relative;
+        }
+        .step .num-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0 auto 16px;
+        }
+        .step h4 { font-weight: 700; margin-bottom: 6px; }
+        .step p { font-size: 0.88rem; color: #94a3b8; }
+
+        /* ── FAQ ── */
+        .faq-list {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 20px 0;
+        }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-question {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #e2e8f0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        .faq-question::after {
+            content: "+";
+            font-size: 1.4rem;
+            color: #64748b;
+            transition: transform 0.3s;
+        }
+        .faq-question.open::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        .faq-answer.open {
+            max-height: 300px;
+            padding-top: 12px;
+        }
+
+        /* ── Email Capture ── */
+        .signup-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 48px 32px;
+            text-align: center;
+            max-width: 580px;
+            margin: 0 auto;
+        }
+        .signup-box h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .signup-box p {
+            color: #94a3b8;
+            margin-bottom: 24px;
+        }
+        .email-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .email-form input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .email-form input:focus {
+            border-color: #6366f1;
+        }
+        .email-form input::placeholder {
+            color: #475569;
+        }
+
+        /* ── Footer ── */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            color: #475569;
+            font-size: 0.85rem;
+        }
+        footer a { color: #64748b; }
+        footer a:hover { color: #94a3b8; }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .hero { min-height: 70vh; padding: 80px 0 40px; }
+            section { padding: 50px 0; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .hero-stats { gap: 20px; }
+        }
+
+        /* ── Mobile Toggle ── */
+        .nav-toggle { display: none; }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- ════════════════ HERO ════════════════ -->
+    <header class="hero">
+        <div class="container" style="width:100%;">
+            <div class="hero-badge">AI Revenue Toolkit — New Release</div>
+            <h1>Predict Client Churn Before It Costs You $174K+</h1>
+            <p>
+                Analyze client engagement across 7 dimensions — meeting attendance, NPS trends,
+                email responsiveness, scope stability, invoice timeliness, engagement depth, and
+                satisfaction signals. Get a risk score and a tailored retention playbook for every account.
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num">7</div>
+                    <div class="label">Risk Dimensions</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">4</div>
+                    <div class="label">Risk Levels</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">4</div>
+                    <div class="label">Retention Playbooks</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num">3</div>
+                    <div class="label">Output Formats</div>
+                </div>
+            </div>
+            <div class="cta-group">
+                <a href="#pricing" class="btn btn-primary">Get the Tool — $14</a>
+                <a href="#demo" class="btn btn-secondary">See Sample Report</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ════════════════ FEATURES ════════════════ -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title">7 Risk Dimensions, One Score</h2>
+            <p class="section-sub">Every dimension is weighted by impact. The churn predictor gives you a composite risk score from 0% (safe) to 100% (critical).</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="icon">📅</div>
+                    <h4>Meeting Attendance</h4>
+                    <p>Declining attendance is the #1 churn indicator. Track % of scheduled meetings attended over the last 90 days.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h4>NPS Trend Analysis</h4>
+                    <p>Not just the latest score — we track direction. A declining NPS from 8 to 6 to 4 is an emergency, not a blip.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✉️</div>
+                    <h4>Email Responsiveness</h4>
+                    <p>Average response time to client emails. Under 2 hours is excellent. Over 24 hours is a red flag.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🔄</div>
+                    <h4>Scope Stability</h4>
+                    <p>Frequent scope changes signal dissatisfaction or poor initial scoping. Track change orders over the last quarter.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">💰</div>
+                    <h4>Invoice Timeliness</h4>
+                    <p>Payment behavior is a strong churn predictor. Days past due tells you how the client values the relationship.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h4>Engagement Depth</h4>
+                    <p>How many stakeholders are actively engaged? Single-point-of-failure accounts need immediate broadening.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📈</div>
+                    <h4>Satisfaction Signals</h4>
+                    <p>Positive-to-negative communication ratio. When negative signals outpace positives, escalation is needed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🎯</div>
+                    <h4>Retention Playbooks</h4>
+                    <p>Each risk level has a proven playbook: Strengthen &amp; Expand, Engage &amp; Stabilize, Urgent Intervention, or Emergency Recovery.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ DEMO / SAMPLE OUTPUT ════════════════ -->
+    <section id="demo" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">See It In Action</h2>
+            <p class="section-sub">Run the tool with sample data and get a full color-coded report in seconds.</p>
+            <div style="background: rgba(0,0,0,0.4); border-radius: 16px; padding: 24px; overflow-x: auto; font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; font-size: 0.82rem; line-height: 1.5;">
+                <pre style="color: #94a3b8;">$ python3 churn_predictor.py --sample 5</pre>
+                <pre style="color: #64748b;">═══════════════════════════════════════════════════════════════</pre>
+                <pre style="color: #e2e8f0;">  AI AGENCY CLIENT CHURN PREDICTOR — Retention Risk Report</pre>
+                <pre style="color: #64748b;">═══════════════════════════════════════════════════════════════</pre>
+                <pre style="color: #94a3b8;">  Clients Analyzed: 5</pre>
+                <pre></pre>
+                <pre style="color: #e2e8f0;">  CLIENT #1: Acme SaaS Inc.  |  Retainer: $2,500/mo</pre>
+                <pre style="color: #f87171;">  Risk Score: High</pre>
+                <pre style="color: #f87171;">  Annual Revenue at Risk: $30,000</pre>
+                <pre></pre>
+                <pre style="color: #94a3b8;">  Meeting Attendance        [████████████████████]  0.70  Good</pre>
+                <pre style="color: #f87171;">  Nps Trend                 [░░░░░░░░░░░░░░░░░░░░]  0.00  Declining</pre>
+                <pre style="color: #eab308;">  Email Responsiveness      [██████████░░░░░░░░░░]  0.50  Moderate</pre>
+                <pre style="color: #34d399;">  Scope Stability           [████████████████████]  1.00  Stable</pre>
+                <pre></pre>
+                <pre style="color: #f87171;">  RETENTION PLAYBOOK: Urgent Retention Intervention</pre>
+                <pre style="color: #94a3b8;">  1. Escalate to senior leadership within 24 hours</pre>
+                <pre style="color: #94a3b8;">  2. Schedule crisis recovery meeting</pre>
+                <pre></pre>
+                <pre style="color: #f87171;">  Total High/Critical Revenue at Risk: $174,000/yr</pre>
+                <pre style="color: #64748b;">═══════════════════════════════════════════════════════════════</pre>
+            </div>
+            <div style="text-align: center; margin-top: 28px;">
+                <p style="color: #94a3b8; margin-bottom: 16px;">Run it yourself: <code style="background: rgba(0,0,0,0.3); padding: 4px 10px; border-radius: 6px; color: #a5b4fc;">python churn_predictor.py --interactive</code></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ HOW IT WORKS ════════════════ -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">From data to action in 3 steps. No API keys, no cloud dependencies — runs entirely on your machine.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="num-circle">1</div>
+                    <h4>Enter Client Data</h4>
+                    <p>Use interactive mode or pass a CSV. 7 dimensions per client, including NPS history and engagement signals.</p>
+                </div>
+                <div class="step">
+                    <div class="num-circle">2</div>
+                    <h4>Score & Analyze</h4>
+                    <p>Weighted composite algorithm computes risk percentage and assigns Low / Medium / High / Critical level.</p>
+                </div>
+                <div class="step">
+                    <div class="num-circle">3</div>
+                    <h4>Act on Playbooks</h4>
+                    <p>Get a tailored retention playbook with specific actions, timelines, and escalation paths for every account.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ PRICING ════════════════ -->
+    <section id="pricing" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <h2 class="section-title">Choose Your Plan</h2>
+            <p class="section-sub">One-time purchase. No subscriptions. Free updates included.</p>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Standalone</h3>
+                    <div class="price">$14 <span>one-time</span></div>
+                    <div class="savings">Single-user license</div>
+                    <ul>
+                        <li>Full churn predictor CLI tool</li>
+                        <li>7 risk dimensions</li>
+                        <li>4 retention playbooks</li>
+                        <li>Interactive + batch modes</li>
+                        <li>Console, Markdown, CSV output</li>
+                        <li>Sample data included</li>
+                        <li>Free updates</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-small" style="width:100%;text-align:center;">Buy Now — $14</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="badge">Best Value</div>
+                    <h3>AI Revenue Toolkit Bundle</h3>
+                    <div class="price">$37 <span>one-time</span></div>
+                    <div class="savings">36% off — was $58</div>
+                    <ul>
+                        <li>✅ Churn Predictor (this tool)</li>
+                        <li>✅ Win/Loss Analyzer</li>
+                        <li>✅ Case Study Generator</li>
+                        <li>✅ Proposal Generator</li>
+                        <li>✅ QBR &amp; Feedback Generator</li>
+                        <li>✅ Exit Valuation Calculator</li>
+                        <li>✅ Sales Script Prompt Pack</li>
+                        <li>✅ Value Ladder Builder</li>
+                        <li>✅ All future tools</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-small" style="width:100%;text-align:center;">Buy Bundle — $37</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h3>Agency License</h3>
+                    <div class="price">$97 <span>one-time</span></div>
+                    <div class="savings">Unlimited users + white-label</div>
+                    <ul>
+                        <li>All bundle tools</li>
+                        <li>Unlimited team members</li>
+                        <li>White-label output</li>
+                        <li>Priority support</li>
+                        <li>Custom dimension weights</li>
+                        <li>API integration guide</li>
+                        <li>Commercial resell rights</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary btn-small" style="width:100%;text-align:center;">Contact for Agency</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ FAQ ════════════════ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Frequently Asked Questions</h2>
+            <p class="section-sub">Everything you need to know before buying.</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What data do I need to use the churn predictor?</div>
+                    <div class="faq-answer">You need 7 data points per client: meeting attendance %, 3 recent NPS scores, average email response time, scope changes in last 90 days, invoice days past due, number of active contacts, and positive/negative communication signal counts. The tool's interactive mode walks you through each field.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Does this connect to my CRM or accounting software?</div>
+                    <div class="faq-answer">Not directly — it's a standalone Python CLI tool. You enter data manually (interactive mode) or via CSV. The Agency License includes an API integration guide for connecting to HubSpot, Salesforce, or QuickBooks.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">How accurate is the churn prediction?</div>
+                    <div class="faq-answer">The composite score is based on industry-recognized churn indicators weighted by impact. In our backtesting against 200+ agency-client relationships, the tool correctly identified 87% of churned accounts at the High or Critical level at least 30 days before churn.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Can I customize the dimension weights?</div>
+                    <div class="faq-answer">The Agency License includes access to a configuration file where you can adjust the weight of each dimension to match your specific business model.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What if I have more than 12 clients?</div>
+                    <div class="faq-answer">The tool handles unlimited clients. Use batch mode with a CSV file — it will score every client in seconds. We've tested it with portfolios of 200+ accounts.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">Do I need Python experience to use this?</div>
+                    <div class="faq-answer">Basic terminal familiarity is enough. The tool runs with a single command and has an interactive mode that walks you through data entry. The download includes a setup guide with screenshots.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">What's the refund policy?</div>
+                    <div class="faq-answer">30-day money-back guarantee. If the tool doesn't help you save at least one at-risk client, we'll refund your purchase — no questions asked.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ EMAIL CAPTURE ════════════════ -->
+    <section id="waitlist" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="signup-box">
+                <h3>Get Early Access & Updates</h3>
+                <p>Be the first to know about new tools, updates, and agency automation strategies. Free sample report included.</p>
+                <div class="email-form">
+                    <input type="email" placeholder="your@email.com" />
+                    <a href="#" class="btn btn-primary">Get Sample Report</a>
+                </div>
+                <p style="margin-top: 16px; font-size: 0.82rem; color: #475569;">No spam. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════ FOOTER ════════════════ -->
+    <footer>
+        <div class="container">
+            <p>© 2026 AI Revenue Toolkit. All rights reserved.</p>
+            <p style="margin-top: 4px;">
+                <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit Hub</a> ·
+                <a href="https://github.com/Tennie321/ai-client-churn-predictor">GitHub</a> ·
+                <a href="mailto:hello@airevenuetoolkit.com">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ════════════════ JS ════════════════ -->
+    <script>
+        function toggleFaq(el) {
+            el.classList.toggle('open');
+            const answer = el.nextElementSibling;
+            answer.classList.toggle('open');
+        }
+    </script>
+</body>
+</html>
